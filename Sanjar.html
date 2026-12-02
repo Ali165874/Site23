@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QazaqTech 2026 — Заманауи технологиялар порталы</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #070b19;
+            --card-bg: rgba(255, 255, 255, 0.04);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --primary: #00f2fe;
+            --secondary: #4facfe;
+            --accent: #a855f7;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Фондық жарқырау эффектілері */
+        .glow-circle {
+            position: fixed;
+            width: 450px;
+            height: 450px;
+            border-radius: 50%;
+            filter: blur(130px);
+            z-index: -1;
+            opacity: 0.35;
+        }
+        .glow-1 { top: -100px; left: -100px; background: var(--secondary); }
+        .glow-2 { bottom: -100px; right: -100px; background: var(--accent); }
+
+        /* Навигация */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(7, 11, 25, 0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--card-border);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 30px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* Басты бөлім (Hero) */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 10% 60px;
+        }
+
+        .badge {
+            padding: 8px 18px;
+            border-radius: 50px;
+            background: rgba(0, 242, 254, 0.1);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            display: inline-block;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.15;
+            max-width: 900px;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            max-width: 650px;
+            margin-bottom: 40px;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            padding: 14px 32px;
+            border-radius: 12px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(79, 172, 254, 0.4);
+        }
+
+        .btn-outline {
+            padding: 14px 32px;
+            border-radius: 12px;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* Бөлімдер */
+        section {
+            padding: 90px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.3rem;
+            margin-bottom: 12px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+        }
+
+        /* Технологиялар карточкалары */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 28px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 32px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+        }
+
+        .icon-box {
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, rgba(0, 242, 254, 0.15), rgba(168, 85, 247, 0.15));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .card-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Статистика бөлімі */
+        .stats {
+            background: linear-gradient(90deg, rgba(79, 172, 254, 0.08), rgba(168, 85, 247, 0.08));
+            border-top: 1px solid var(--card-border);
+            border-bottom: 1px solid var(--card-border);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+            padding: 60px 8%;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .stat-item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Жаңалықтар / Трендтер */
+        .news-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        /* Модальді терезе */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: #0f172a;
+            border: 1px solid var(--primary);
+            border-radius: 20px;
+            max-width: 550px;
+            width: 100%;
+            padding: 35px;
+            position: relative;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        /* Жазылу формасы */
+        .newsletter {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 50px 30px;
+            border-radius: 24px;
+        }
+
+        .form-box {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        input[type="email"] {
+            padding: 14px 20px;
+            border-radius: 12px;
+            border: 1px solid var(--card-border);
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            width: 280px;
+            outline: none;
+        }
+
+        input[type="email"]:focus {
+            border-color: var(--primary);
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid var(--card-border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow-circle glow-1"></div>
+    <div class="glow-circle glow-2"></div>
+
+    <!-- Навигация -->
+    <header>
+        <div class="logo">QazaqTech</div>
+        <nav>
+            <a href="#trends">Бағыттар</a>
+            <a href="#kazakhstan">Қазақстан IT</a>
+            <a href="#subscribe">Жазылу</a>
+        </nav>
+    </header>
+
+    <!-- Басты экран -->
+    <section class="hero">
+        <span class="badge">2026 — Цифрландыру және жасанды интеллект жылы</span>
+        <h1>Болашақ технологиялары <span>бүгіннен басталады</span></h1>
+        <p>Жасанды интеллект, робототехника, кванттық есептеулер және Қазақстанның цифрлық экожүйесі туралы ең өзекті ақпараттық портал.</p>
+        <div class="btn-group">
+            <a href="#trends" class="btn-primary">Технологияларды зерттеу</a>
+            <a href="#kazakhstan" class="btn-outline">Отандық жобалар</a>
+        </div>
+    </section>
+
+    <!-- Статистика -->
+    <div class="stats">
+        <div class="stat-item">
+            <h3>17 млн+</h3>
+            <p>Жаңартылған eGov қолданушылары</p>
+        </div>
+        <div class="stat-item">
+            <h3>1 ГВт</h3>
+            <p>Деректер орталықтары алқабының қуаты</p>
+        </div>
+        <div class="stat-item">
+            <h3>100+</h3>
+            <p>Жетекші IT компаниялар мен стартаптар</p>
+        </div>
+    </div>
+
+    <!-- Негізгі бағыттар -->
+    <section id="trends">
+        <div class="section-title">
+            <h2>Негізгі технологиялық бағыттар</h2>
+            <p>Әлемді және күнделікті өмірімізді өзгертіп жатқан басты инновациялар</p>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <div class="icon-box">🧠</div>
+                <h3>Жасанды интеллект (AI)</h3>
+                <p>Генеративті модельдер, дербес AI-агенттер және медицина мен білім беру саласын автоматтандыру жүйелері.</p>
+                <span class="card-link" onclick="openModal('Жасанды интеллект (AI)', '2026 жылы жасанды интеллект жай ғана көмекші емес, толыққанды жұмыс құралына айналды. Ол күрделі бағдарламалық код жазудан бастап, ауруларды ерте диагностикалауға дейінгі міндеттерді орындайды.')">Толығырақ оқу →</span>
+            </div>
+
+            <div class="card">
+                <div class="icon-box">🤖</div>
+                <h3>Робототехника және Дрондар</h3>
+                <p>Өндірісте, логистикада және құрылыс алаңдарында адам еңбегін алмастыратын автономды роботтар.</p>
+                <span class="card-link" onclick="openModal('Робототехника және Дрондар', 'Заманауи роботтар компьютерлік көру және нейрожелілер арқылы қоршаған ортаны танып, құрылыс материалдарын жеткізу мен күрделі құрастыру жұмыстарын өздігінен атқарады.')">Толығырақ оқу →</span>
+            </div>
+
+            <div class="card">
+                <div class="icon-box">🛡️</div>
+                <h3>Киберқауіпсіздік</h3>
+                <p>Деректерді қорғаудың жаңа хаттамалары, биометриялық аутентификация және кванттық шифрлау әдістері.</p>
+                <span class="card-link" onclick="openModal('Киберқауіпсіздік', 'Цифрлық инфрақұрылым кеңейген сайын жеке деректер мен мемлекеттік жүйелерді AI-шабуылдардан қорғау басты басымдыққа ие болды.')">Толығырақ оқу →</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Қазақстан IT жаңалықтары -->
+    <section id="kazakhstan">
+        <div class="section-title">
+            <h2>Қазақстандағы цифрлық серпіліс</h2>
+            <p>Еліміздің IT саласындағы маңызды оқиғалар мен бастамалар</p>
+        </div>
+
+        <div class="grid">
+            <div class="card news-card">
+                <div>
+                    <span class="tag">Форум</span>
+                    <h3>AI & Digital Bridge</h3>
+                    <p>Астанада өткен халықаралық IT форум аясында жасанды интеллект пен цифрлық экономиканы дамыту бойынша 60-тан астам келісімге қол қойылды.</p>
+                </div>
+            </div>
+
+            <div class="card news-card">
+                <div>
+                    <span class="tag">Білім беру</span>
+                    <h3>Qazaq AI Research University</h3>
+                    <p>Орталық Азиядағы жасанды интеллект саласына маманданған алғашқы университет жаңа буын инженерлерін даярлауда.</p>
+                </div>
+            </div>
+
+            <div class="card news-card">
+                <div>
+                    <span class="tag">Стартаптар</span>
+                    <h3>Әлемдік деңгейдегі жетістіктер</h3>
+                    <p>Отандық IT стартаптар жаһандық нарыққа шығып, миллиардтаған долларға бағаланатын технологиялық экожүйе қалыптастыруда.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Жазылу бөлімі -->
+    <section id="subscribe">
+        <div class="newsletter">
+            <h2>Технология жаңалықтарынан хабардар болыңыз</h2>
+            <p style="color: var(--text-muted); margin-top: 10px;">Апта сайын ең маңызды IT жаңалықтар мен сараптамаларды поштаңызға жібереміз.</p>
+            <form class="form-box" onsubmit="subscribeUser(event)">
+                <input type="email" id="emailInput" placeholder="Электрондық поштаңыз..." required>
+                <button type="submit" class="btn-primary">Жазылу</button>
+            </form>
+            <p id="formMessage" style="margin-top: 15px; color: var(--primary); font-size: 0.9rem;"></p>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 QazaqTech. Барлық құқықтар қорғалған. Қазақ тілінде жасалған.
+    </footer>
+
+    <!-- Модальді терезе -->
+    <div class="modal" id="infoModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h3 id="modalTitle" style="color: var(--primary); margin-bottom: 15px; font-size: 1.5rem;"></h3>
+            <p id="modalText" style="color: var(--text-main); line-height: 1.7;"></p>
+        </div>
+    </div>
+
+    <script>
+        function openModal(title, text) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalText').innerText = text;
+            document.getElementById('infoModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('infoModal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('infoModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        function subscribeUser(e) {
+            e.preventDefault();
+            const email = document.getElementById('emailInput').value;
+            document.getElementById('formMessage').innerText = `Рақмет! ${email} поштасы сәтті тіркелді.`;
+            document.getElementById('emailInput').value = '';
+        }
+    </script>
+</body>
+</html>
